@@ -1,0 +1,474 @@
+/* =========================================================
+   PULSO COMERCIAL - SaaS CRM
+   Regla de color 60-30-10 + Estructura Semántica HTML5
+   ========================================================= */
+:root {
+  --color-60-dominante: #F8FAFC;   /* 60% Gris claro - Fondo general y descanso visual */
+  --color-30-secundario: #1E293B;  /* 30% Azul marino - Navegación, encabezados y estructura */
+  --color-10-acento: #2563EB;      /* 10% Azul eléctrico - Botones CTA y foco principal */
+  --color-acento-hover: #1D4ED8;
+  --color-borde: #CBD5E1;
+  --color-texto: #0F172A;
+  --color-texto-suave: #475569;
+  --color-blanco: #FFFFFF;
+  --color-exito: #16A34A;
+  --color-alerta: #D97706;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--color-60-dominante);
+  color: var(--color-texto);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Accesibilidad: enlace saltar al contenido */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--color-10-acento);
+  color: var(--color-blanco);
+  padding: 0.75rem 1rem;
+  z-index: 1000;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* Barra de Navegación Superior (30% Azul Marino) */
+header.topbar {
+  background-color: var(--color-30-secundario);
+  color: var(--color-blanco);
+  padding: 0.85rem 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 3px solid var(--color-10-acento);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-badge {
+  background-color: var(--color-10-acento);
+  color: var(--color-blanco);
+  font-weight: 800;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  letter-spacing: 0.5px;
+  font-size: 0.9rem;
+}
+
+.brand-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.brand-sub {
+  font-size: 0.8rem;
+  color: #94A3B8;
+  display: block;
+}
+
+nav.main-nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+nav.main-nav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+nav.main-nav a:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--color-blanco);
+}
+
+nav.main-nav a[aria-current="page"] {
+  background-color: var(--color-10-acento);
+  color: var(--color-blanco);
+}
+
+.topbar-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid #475569;
+  border-radius: 8px;
+  padding: 0.25rem 0.6rem;
+}
+
+.search-box input {
+  background: transparent;
+  border: none;
+  color: var(--color-blanco);
+  padding: 0.4rem;
+  font-size: 0.9rem;
+  outline: none;
+  width: 170px;
+}
+
+.search-box input::placeholder {
+  color: #CBD5E1;
+}
+
+.btn-anotaciones {
+  background-color: transparent;
+  border: 1.5px solid #94A3B8;
+  color: var(--color-blanco);
+  padding: 0.5rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.btn-anotaciones:hover,
+.btn-anotaciones.activo {
+  background-color: var(--color-10-acento);
+  border-color: var(--color-10-acento);
+}
+
+/* Banner de Contexto del Segmento */
+.segment-banner {
+  background-color: var(--color-blanco);
+  border-bottom: 1px solid var(--color-borde);
+  padding: 0.85rem 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.breadcrumb {
+  font-size: 0.85rem;
+  color: var(--color-texto-suave);
+}
+
+.segment-tag {
+  background-color: #EFF6FF;
+  color: var(--color-10-acento);
+  border: 1px solid #BFDBFE;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* Layout Principal (Sidebar + Contenido) */
+main.workspace {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem 1.75rem;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+@media (max-width: 860px) {
+  main.workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Panel Lateral (30% estructura / borde azul marino) */
+aside.sidebar-panel {
+  background-color: var(--color-blanco);
+  border: 2px solid var(--color-30-secundario);
+  border-radius: 12px;
+  padding: 1.25rem;
+  align-self: start;
+}
+
+aside.sidebar-panel h2 {
+  background-color: var(--color-30-secundario);
+  color: var(--color-blanco);
+  font-size: 1rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.filter-group {
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.filter-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  cursor: pointer;
+  min-height: 44px;
+  font-weight: 500;
+  transition: background-color 0.15s;
+}
+
+.filter-item:hover {
+  background-color: var(--color-60-dominante);
+}
+
+.filter-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-10-acento);
+}
+
+/* Área Central de Contenido */
+.content-area {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+/* Tarjetas de Objetos (Productos / Clientes / Métricas) */
+article.card {
+  background-color: var(--color-blanco);
+  border: 2px solid var(--color-30-secundario);
+  border-radius: 12px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+.card-media {
+  background-color: var(--color-60-dominante);
+  border: 1px dashed #94A3B8;
+  border-radius: 8px;
+  height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-30-secundario);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.card-media svg {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 0.35rem;
+  stroke: var(--color-30-secundario);
+}
+
+.card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-30-secundario);
+}
+
+.card-meta {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.92rem;
+}
+
+.card-meta li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.35rem 0.6rem;
+  background-color: var(--color-60-dominante);
+  border-radius: 6px;
+}
+
+.badge-ok {
+  color: var(--color-exito);
+  font-weight: 700;
+}
+
+.badge-warn {
+  color: var(--color-alerta);
+  font-weight: 700;
+}
+
+/* Botones (10% Azul Eléctrico como Acento) */
+.btn-primary {
+  background-color: var(--color-10-acento);
+  color: var(--color-blanco);
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 46px;
+  width: 100%;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--color-acento-hover);
+}
+
+.btn-primary:disabled {
+  background-color: #94A3B8;
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.btn-secondary {
+  background-color: var(--color-blanco);
+  color: var(--color-30-secundario);
+  border: 2px solid var(--color-30-secundario);
+  border-radius: 8px;
+  padding: 0.65rem 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 46px;
+  width: 100%;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-60-dominante);
+}
+
+/* Módulo Human-AI Interaction (Semana 14) */
+section.ai-panel {
+  background-color: var(--color-blanco);
+  border: 2px solid var(--color-10-acento);
+  border-radius: 12px;
+  padding: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+}
+
+.ai-info {
+  flex: 1;
+  min-width: 240px;
+}
+
+.ai-badge {
+  display: inline-block;
+  background-color: #DBEAFE;
+  color: var(--color-10-acento);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  margin-bottom: 0.35rem;
+  text-transform: uppercase;
+}
+
+.ai-actions {
+  display: flex;
+  gap: 0.75rem;
+  min-width: 220px;
+}
+
+/* Tarjetas de Métricas grandes (Pantalla 3 Logística) */
+.metric-card {
+  background-color: var(--color-blanco);
+  border: 2px solid var(--color-30-secundario);
+  border-radius: 12px;
+  padding: 1.75rem;
+  text-align: center;
+}
+
+.metric-value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--color-10-acento);
+  margin: 0.5rem 0;
+}
+
+/* Etiquetas de Anotación HCI & Regla 60-30-10 (Ocultables) */
+.hci-tag {
+  display: none;
+  background-color: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #F59E0B;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  margin-top: 0.4rem;
+}
+
+body.show-annotations .hci-tag {
+  display: block;
+}
+
+/* Modal de Revelación Progresiva / Retroalimentación */
+dialog {
+  border: 2px solid var(--color-30-secundario);
+  border-radius: 12px;
+  padding: 1.5rem;
+  max-width: 440px;
+  width: 90%;
+  margin: auto;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
+}
+
+dialog::backdrop {
+  background: rgba(15, 23, 42, 0.55);
+}
+
+/* Pie de página */
+footer.app-footer {
+  background-color: var(--color-30-secundario);
+  color: #CBD5E1;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.85rem;
+  margin-top: auto;
+}

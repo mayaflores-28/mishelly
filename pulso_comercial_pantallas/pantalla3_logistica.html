@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulso Comercial | Pantalla 3: Operaciones y Logística</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- Barra de Navegación Superior (30% Azul Marino) -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">SAAS</span>
+      <div>
+        <span class="brand-title">Pulso Comercial</span>
+        <span class="brand-sub">CRM para Pymes · Regla 60-30-10</span>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="pantalla1_productos.html">Productos</a></li>
+        <li><a href="pantalla2_clientes.html">Clientes</a></li>
+        <li><a href="pantalla3_logistica.html" aria-current="page">Logística</a></li>
+      </ul>
+    </nav>
+
+    <div class="topbar-tools">
+      <form class="search-box" role="search" onsubmit="event.preventDefault();">
+        <label for="buscador-log" class="skip-link">Buscar registro logístico</label>
+        <input id="buscador-log" type="search" placeholder="Buscar lote o ruta...">
+      </form>
+      <button type="button" class="btn-anotaciones" onclick="toggleAnotaciones(this)">
+        Ver Principios HCI
+      </button>
+    </div>
+  </header>
+
+  <!-- Contexto y Migas de Pan -->
+  <div class="segment-banner">
+    <div class="breadcrumb">Inicio &gt; Operaciones &gt; <strong>Carga y Optimización Logística</strong></div>
+    <span class="segment-tag">Pantalla 3 · Segmento: Personal de Logística</span>
+  </div>
+
+  <!-- Contenido Principal (3 Columnas como en el boceto) -->
+  <main id="contenido-principal" class="workspace" style="grid-template-columns: 250px 1fr 290px;">
+    <!-- Columna Izquierda: Subir (con Restricciones / Constraints) -->
+    <aside class="sidebar-panel" aria-labelledby="titulo-subir">
+      <h2 id="titulo-subir">Subir</h2>
+      <p style="font-size: 0.88rem; color: var(--color-texto-suave); margin-bottom: 0.85rem;">
+        Selecciona el tipo de registro antes de cargar datos a la nube:
+      </p>
+      <fieldset class="filter-group">
+        <legend class="skip-link">Tipo de archivo a subir</legend>
+        <label class="filter-item">
+          <input type="checkbox" id="chk-subir-prod" onchange="validarSubida()"> Producto
+        </label>
+        <label class="filter-item">
+          <input type="checkbox" id="chk-subir-cli" onchange="validarSubida()"> Cliente
+        </label>
+      </fieldset>
+
+      <div style="margin-top: 1rem;">
+        <button type="button" id="btn-cargar-archivo" class="btn-primary" disabled onclick="ejecutarSubida()">
+          Cargar archivo
+        </button>
+      </div>
+      <p id="estado-subida" role="status" aria-live="polite" style="font-size: 0.85rem; margin-top: 0.65rem; color: var(--color-texto-suave);">
+        Marca al menos una opción para habilitar la subida.
+      </p>
+      <div class="hci-tag">
+        Diseño de Interacción: Restricciones (Constraints) — botón bloqueado hasta seleccionar tipo de dato.
+      </div>
+    </aside>
+
+    <!-- Columna Central: Métricas de Productos y Clientes -->
+    <section class="content-area" aria-label="Resumen de registros en sistema">
+      <article class="metric-card">
+        <h3 class="card-title">Productos</h3>
+        <p class="metric-value" id="contador-productos">&rarr; 5,000 prod.</p>
+        <p style="color: var(--color-texto-suave); font-size: 0.9rem;">Sincronizados en tiempo real en la nube</p>
+        <div class="hci-tag">
+          Usabilidad: Visibilidad del estado del sistema (conteo claro e inmediato).
+        </div>
+      </article>
+
+      <article class="metric-card">
+        <h3 class="card-title">Clientes</h3>
+        <p class="metric-value" id="contador-clientes">&rarr; &gt; 1,000 prod.</p>
+        <p style="color: var(--color-texto-suave); font-size: 0.9rem;">Registros activos verificados para despacho</p>
+        <div class="hci-tag">
+          Consistencia: Misma jerarquía tipográfica y color 30% Azul Marino + 10% Azul Eléctrico.
+        </div>
+      </article>
+    </section>
+
+    <!-- Columna Derecha: Mejorar con IA (Sí / No) -->
+    <aside class="sidebar-panel" style="border-color: var(--color-10-acento);" aria-labelledby="titulo-mejorar-ia">
+      <span class="ai-badge">Human-AI Interaction</span>
+      <h2 id="titulo-mejorar-ia" style="background-color: var(--color-10-acento);">Mejorar con IA</h2>
+      <p style="font-size: 0.92rem; margin-bottom: 1rem;">
+        ¿Deseas que la IA reorganice el mini calendario de rutas y prioridades según stock y margen?
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+        <button type="button" class="btn-primary" onclick="responderIA(true)">SÍ</button>
+        <button type="button" class="btn-secondary" onclick="responderIA(false)">NO</button>
+      </div>
+
+      <p id="respuesta-ia-log" role="alert" style="font-size: 0.88rem; margin-top: 1rem; font-weight: 600;"></p>
+      <div class="hci-tag">
+        Agencia Humana (Semana 14) + Diseño Inclusivo: Botones grandes SÍ / NO con alta tolerancia al error.
+      </div>
+    </aside>
+  </main>
+
+  <footer class="app-footer">
+    Pulso Comercial SaaS CRM · Paleta 60% Gris Claro (#F8FAFC) · 30% Azul Marino (#1E293B) · 10% Azul Eléctrico (#2563EB)
+  </footer>
+
+  <script>
+    function toggleAnotaciones(btn) {
+      document.body.classList.toggle('show-annotations');
+      btn.classList.toggle('activo');
+    }
+
+    function validarSubida() {
+      const p = document.getElementById('chk-subir-prod').checked;
+      const c = document.getElementById('chk-subir-cli').checked;
+      const btn = document.getElementById('btn-cargar-archivo');
+      const estado = document.getElementById('estado-subida');
+      btn.disabled = !(p || c);
+      estado.textContent = (p || c)
+        ? 'Listo para subir datos seleccionados.'
+        : 'Marca al menos una opción para habilitar la subida.';
+    }
+
+    function ejecutarSubida() {
+      document.getElementById('estado-subida').innerHTML =
+        '<span style="color: #16A34A; font-weight: 700;">&#10003; Carga completada en la nube.</span>';
+      if (document.getElementById('chk-subir-prod').checked) {
+        document.getElementById('contador-productos').innerHTML = '&rarr; 5,120 prod.';
+      }
+    }
+
+    function responderIA(acepta) {
+      const box = document.getElementById('respuesta-ia-log');
+      if (acepta) {
+        box.style.color = '#16A34A';
+        box.textContent = '✓ Optimización aplicada. Puedes revertir este cambio en cualquier momento.';
+      } else {
+        box.style.color = '#1E293B';
+        box.textContent = 'Sin cambios: se mantiene tu programación manual original.';
+      }
+    }
+  </script>
+</body>
+</html>

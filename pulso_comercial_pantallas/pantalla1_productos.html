@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulso Comercial | Pantalla 1: Gestión de Productos (Ventas)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- Barra de Navegación Superior (30% Azul Marino) -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">SAAS</span>
+      <div>
+        <span class="brand-title">Pulso Comercial</span>
+        <span class="brand-sub">CRM para Pymes · Regla 60-30-10</span>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="pantalla1_productos.html" aria-current="page">Productos</a></li>
+        <li><a href="pantalla2_clientes.html">Clientes</a></li>
+        <li><a href="pantalla3_logistica.html">Logística</a></li>
+      </ul>
+    </nav>
+
+    <div class="topbar-tools">
+      <form class="search-box" role="search" onsubmit="event.preventDefault(); filtrarProductos();">
+        <label for="buscador-prod" class="skip-link">Buscar producto</label>
+        <input id="buscador-prod" type="search" placeholder="Buscar producto..." oninput="filtrarProductos()">
+      </form>
+      <button type="button" class="btn-anotaciones" onclick="toggleAnotaciones(this)">
+        Ver Principios HCI
+      </button>
+    </div>
+  </header>
+
+  <!-- Contexto y Migas de Pan -->
+  <div class="segment-banner">
+    <div class="breadcrumb">Inicio &gt; Ventas &gt; <strong>Catálogo de Productos</strong></div>
+    <span class="segment-tag">Pantalla 1 · Segmento: Encargados de Ventas</span>
+  </div>
+
+  <!-- Contenido Principal -->
+  <main id="contenido-principal" class="workspace">
+    <!-- Panel Lateral Izquierdo: Filtrar -->
+    <aside class="sidebar-panel" aria-labelledby="titulo-filtro">
+      <h2 id="titulo-filtro">Filtrar</h2>
+      <fieldset class="filter-group">
+        <legend class="skip-link">Criterios de filtrado de productos</legend>
+        <label class="filter-item">
+          <input type="checkbox" id="chk-tipo" onchange="filtrarProductos()"> Tipo (Mobiliario)
+        </label>
+        <label class="filter-item">
+          <input type="checkbox" id="chk-precio" onchange="filtrarProductos()"> Precio (&lt; S/ 200)
+        </label>
+        <label class="filter-item">
+          <input type="checkbox" id="chk-stock" checked onchange="filtrarProductos()"> Stock disponible
+        </label>
+        <label class="filter-item">
+          <input type="checkbox" id="chk-vendido" onchange="filtrarProductos()"> Más vendido
+        </label>
+      </fieldset>
+      <div class="hci-tag">
+        AI: Búsqueda filtrada y clasificación múltiple · Color 30% Azul Marino en encabezados/bordes.
+      </div>
+    </aside>
+
+    <!-- Área Central: Tarjetas de Productos + Módulo IA -->
+    <div class="content-area">
+      <section aria-label="Listado de productos">
+        <div class="cards-grid" id="grid-productos">
+          <!-- Tarjeta 1: Mesa -->
+          <article class="card" data-nombre="mesa" data-tipo="mobiliario" data-precio="350" data-stock="12" data-vendido="true">
+            <div class="card-media" aria-hidden="true">
+              <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M5 10v8m14-8v8M3 7h18v3H3V7z" />
+              </svg>
+              <span>Imagen: Mesa</span>
+            </div>
+            <div>
+              <h3 class="card-title">Mesa</h3>
+              <ul class="card-meta">
+                <li><span>Precio:</span> <strong>S/ 350.00</strong></li>
+                <li><span>Stock:</span> <span class="badge-ok">12 unidades</span></li>
+              </ul>
+            </div>
+            <button type="button" class="btn-primary" onclick="abrirDetalle('Mesa Ejecutiva', 'S/ 350.00', '12 unidades en almacén central', 'Crédito aprobado para clientes frecuentes')">
+              Ver más
+            </button>
+            <div class="hci-tag">
+              AI: Objeto estructurado + Revelación progresiva · Interacción: Affordance · Color 10% Azul Eléctrico (CTA).
+            </div>
+          </article>
+
+          <!-- Tarjeta 2: Juguete -->
+          <article class="card" data-nombre="juguete" data-tipo="infantil" data-precio="65" data-stock="45" data-vendido="true">
+            <div class="card-media" aria-hidden="true">
+              <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+              </svg>
+              <span>Imagen: Juguete</span>
+            </div>
+            <div>
+              <h3 class="card-title">Juguete</h3>
+              <ul class="card-meta">
+                <li><span>Precio:</span> <strong>S/ 65.00</strong></li>
+                <li><span>Stock:</span> <span class="badge-ok">45 unidades</span></li>
+              </ul>
+            </div>
+            <button type="button" class="btn-primary" onclick="abrirDetalle('Set Juguete Didáctico', 'S/ 65.00', '45 unidades listas para despacho', 'Alta rotación semanal')">
+              Ver más
+            </button>
+            <div class="hci-tag">
+              Usabilidad: Lenguaje familiar (Precio, Stock) + Consistencia visual entre tarjetas.
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Módulo Inferior Derecho: Logística con IA -->
+      <section class="ai-panel" aria-labelledby="titulo-ia-prod">
+        <div class="ai-info">
+          <span class="ai-badge">Interacción Humano-IA · Semana 14</span>
+          <h3 id="titulo-ia-prod" class="card-title">Logística con IA</h3>
+          <p id="texto-ia-prod">Analiza productos más vendidos y alertas de stock antes de cerrar una cotización.</p>
+          <div class="hci-tag">
+            Human-AI Interaction: Transparencia y control del usuario (la IA sugiere solo cuando el vendedor pulsa Generar).
+          </div>
+        </div>
+        <div class="ai-actions">
+          <button type="button" class="btn-primary" onclick="generarReporteIA()">Generar</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal de Revelación Progresiva -->
+  <dialog id="modal-detalle">
+    <h3 id="modal-titulo" class="card-title">Detalle del Producto</h3>
+    <p id="modal-cuerpo" style="margin: 0.75rem 0;"></p>
+    <button type="button" class="btn-primary" onclick="document.getElementById('modal-detalle').close()">Cerrar</button>
+  </dialog>
+
+  <footer class="app-footer">
+    Pulso Comercial SaaS CRM · Paleta 60% Gris Claro (#F8FAFC) · 30% Azul Marino (#1E293B) · 10% Azul Eléctrico (#2563EB)
+  </footer>
+
+  <script>
+    function toggleAnotaciones(btn) {
+      document.body.classList.toggle('show-annotations');
+      btn.classList.toggle('activo');
+    }
+
+    function abrirDetalle(nombre, precio, stock, nota) {
+      document.getElementById('modal-titulo').textContent = nombre;
+      document.getElementById('modal-cuerpo').textContent =
+        `Precio actualizado en tiempo real: ${precio}. Disponibilidad: ${stock}. Condición comercial: ${nota}.`;
+      document.getElementById('modal-detalle').showModal();
+    }
+
+    function generarReporteIA() {
+      document.getElementById('texto-ia-prod').innerHTML =
+        '<strong>Sugerencia IA generada:</strong> Priorizar venta de <em>Juguete</em> (45 unid. en stock) y verificar reserva de <em>Mesa</em> antes de comprometer entrega.';
+    }
+
+    function filtrarProductos() {
+      const q = document.getElementById('buscador-prod').value.toLowerCase();
+      const soloTipo = document.getElementById('chk-tipo').checked;
+      const soloPrecio = document.getElementById('chk-precio').checked;
+      document.querySelectorAll('#grid-productos .card').forEach(card => {
+        const nombre = card.dataset.nombre;
+        const tipo = card.dataset.tipo;
+        const precio = Number(card.dataset.precio);
+        let visible = nombre.includes(q);
+        if (soloTipo && tipo !== 'mobiliario') visible = false;
+        if (soloPrecio && precio >= 200) visible = false;
+        card.style.display = visible ? 'flex' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

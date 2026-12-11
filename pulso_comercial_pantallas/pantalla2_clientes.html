@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulso Comercial | Pantalla 2: Gestión de Clientes (Ventas)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- Barra de Navegación Superior (30% Azul Marino) -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">SAAS</span>
+      <div>
+        <span class="brand-title">Pulso Comercial</span>
+        <span class="brand-sub">CRM para Pymes · Regla 60-30-10</span>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="pantalla1_productos.html">Productos</a></li>
+        <li><a href="pantalla2_clientes.html" aria-current="page">Clientes</a></li>
+        <li><a href="pantalla3_logistica.html">Logística</a></li>
+      </ul>
+    </nav>
+
+    <div class="topbar-tools">
+      <form class="search-box" role="search" onsubmit="event.preventDefault(); filtrarClientes();">
+        <label for="buscador-cli" class="skip-link">Buscar cliente</label>
+        <input id="buscador-cli" type="search" placeholder="Buscar por nombre o apellido..." oninput="filtrarClientes()">
+      </form>
+      <button type="button" class="btn-anotaciones" onclick="toggleAnotaciones(this)">
+        Ver Principios HCI
+      </button>
+    </div>
+  </header>
+
+  <!-- Contexto y Migas de Pan -->
+  <div class="segment-banner">
+    <div class="breadcrumb">Inicio &gt; Ventas &gt; <strong>Directorio de Clientes</strong></div>
+    <span class="segment-tag">Pantalla 2 · Segmento: Encargados de Datos del Cliente</span>
+  </div>
+
+  <!-- Contenido Principal -->
+  <main id="contenido-principal" class="workspace">
+    <!-- Panel Lateral Izquierdo: Filtrar -->
+    <aside class="sidebar-panel" aria-labelledby="titulo-filtro-cli">
+      <h2 id="titulo-filtro-cli">Filtrar</h2>
+      <fieldset class="filter-group">
+        <legend class="skip-link">Filtros de clientes</legend>
+        <label class="filter-item">
+          <input type="checkbox" id="chk-orden-nombre" onchange="filtrarClientes()"> Ordenar por Nombre
+        </label>
+        <label class="filter-item">
+          <input type="checkbox" id="chk-activo" checked onchange="filtrarClientes()"> Activo
+        </label>
+        <label class="filter-item">
+          <input type="checkbox" id="chk-estado" onchange="filtrarClientes()"> Estado (Crédito al día)
+        </label>
+      </fieldset>
+      <div class="hci-tag">
+        Diseño Inclusivo: Múltiples vías para encontrar datos (buscador superior o filtros laterales).
+      </div>
+    </aside>
+
+    <!-- Área Central: Tarjetas de Clientes + Módulo IA Reporte -->
+    <div class="content-area">
+      <section aria-label="Listado de clientes">
+        <div class="cards-grid" id="grid-clientes">
+          <!-- Tarjeta Cliente 1 -->
+          <article class="card" data-nombre="carlos mendoza" data-activo="true" data-estado="aldia">
+            <div class="card-media" aria-hidden="true">
+              <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.1a7.5 7.5 0 0115 0" />
+              </svg>
+              <span>Foto / Avatar Cliente</span>
+            </div>
+            <div>
+              <h3 class="card-title">Nombre: Carlos</h3>
+              <ul class="card-meta">
+                <li><span>Apellido:</span> <strong>Mendoza</strong></li>
+                <li><span>Estado:</span> <span class="badge-ok">Activo · Crédito OK</span></li>
+              </ul>
+            </div>
+            <button type="button" class="btn-primary" onclick="verHistorial('Carlos Mendoza', 'Última compra: hace 5 días · Línea de crédito disponible.')">
+              Ver historial y entrega
+            </button>
+            <div class="hci-tag">
+              AI: Objeto Cliente consistente · Diseño Inclusivo: Áreas táctiles amplias (&ge; 46px) para evitar errores.
+            </div>
+          </article>
+
+          <!-- Tarjeta Cliente 2 -->
+          <article class="card" data-nombre="lucia paredes" data-activo="true" data-estado="revision">
+            <div class="card-media" aria-hidden="true">
+              <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.1a7.5 7.5 0 0115 0" />
+              </svg>
+              <span>Foto / Avatar Cliente</span>
+            </div>
+            <div>
+              <h3 class="card-title">Nombre: Lucía</h3>
+              <ul class="card-meta">
+                <li><span>Apellido:</span> <strong>Paredes</strong></li>
+                <li><span>Estado:</span> <span class="badge-warn">Activo · Revisar saldo</span></li>
+              </ul>
+            </div>
+            <button type="button" class="btn-primary" onclick="verHistorial('Lucía Paredes', 'Cliente frecuente · Requiere validar fecha de entrega antes de cotizar.')">
+              Ver historial y entrega
+            </button>
+            <div class="hci-tag">
+              Usabilidad: Consistencia de tarjetas y lenguaje claro sin códigos técnicos.
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Módulo Inferior Derecho: IA - Reporte -->
+      <section class="ai-panel" aria-labelledby="titulo-ia-cli" id="panel-ia-cli">
+        <div class="ai-info">
+          <span class="ai-badge">Interacción Humano-IA · Control del Usuario</span>
+          <h3 id="titulo-ia-cli" class="card-title">IA - Reporte de Clientes Activos</h3>
+          <p id="texto-ia-cli">La IA detectó 2 oportunidades de reactivación y venta cruzada en tu cartera.</p>
+          <div class="hci-tag">
+            Agencia Humana (Semana 14): Botones explícitos para mostrar u omitir sugerencias de IA.
+          </div>
+        </div>
+        <div class="ai-actions">
+          <button type="button" class="btn-primary" onclick="mostrarSugerenciaCli()">Mostrar sugerencia</button>
+          <button type="button" class="btn-secondary" onclick="omitirSugerenciaCli()">Omitir sugerencia</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="modal-cliente">
+    <h3 id="modal-cli-titulo" class="card-title">Ficha del Cliente</h3>
+    <p id="modal-cli-cuerpo" style="margin: 0.75rem 0;"></p>
+    <button type="button" class="btn-primary" onclick="document.getElementById('modal-cliente').close()">Cerrar</button>
+  </dialog>
+
+  <footer class="app-footer">
+    Pulso Comercial SaaS CRM · Paleta 60% Gris Claro (#F8FAFC) · 30% Azul Marino (#1E293B) · 10% Azul Eléctrico (#2563EB)
+  </footer>
+
+  <script>
+    function toggleAnotaciones(btn) {
+      document.body.classList.toggle('show-annotations');
+      btn.classList.toggle('activo');
+    }
+
+    function verHistorial(nombre, detalle) {
+      document.getElementById('modal-cli-titulo').textContent = nombre;
+      document.getElementById('modal-cli-cuerpo').textContent = detalle;
+      document.getElementById('modal-cliente').showModal();
+    }
+
+    function mostrarSugerenciaCli() {
+      document.getElementById('texto-ia-cli').innerHTML =
+        '<strong>Sugerencia IA:</strong> Ofrecer pack de mobiliario a <em>Carlos Mendoza</em> (mayor margen y crédito aprobado).';
+    }
+
+    function omitirSugerenciaCli() {
+      document.getElementById('texto-ia-cli').textContent =
+        'Sugerencia omitida por el usuario. Puedes volver a activarla cuando lo necesites.';
+    }
+
+    function filtrarClientes() {
+      const q = document.getElementById('buscador-cli').value.toLowerCase();
+      const soloAlDia = document.getElementById('chk-estado').checked;
+      document.querySelectorAll('#grid-clientes .card').forEach(card => {
+        const nombre = card.dataset.nombre;
+        const estado = card.dataset.estado;
+        let visible = nombre.includes(q);
+        if (soloAlDia && estado !== 'aldia') visible = false;
+        card.style.display = visible ? 'flex' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
